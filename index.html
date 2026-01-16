@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALİAĞA GENÇLİK MERKEZİ | White Tiger Fitness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Plus+Jakarta+Sans:wght@200;400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+/* --- MODERNIZED CSS FOR ALİAĞA AGM --- */
+:root {
+    --brand-blue: #3b82f6;      /* Vivid Azure */
+    --brand-blue-glow: rgba(59, 130, 246, 0.4);
+    --midnight: #050c1f;        /* Deeper Navy for readability */
+    --slate-text: #f1f5f9;      /* High-contrast white */
+    --slate-muted: #94a3b8;     /* Clean gray for secondary text */
+}
+
+body { 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    background-color: var(--midnight); 
+    color: var(--slate-text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Typography Flex */
+.font-title { font-family: 'Syncopate', sans-serif; letter-spacing: -0.02em; }
+
+/* Enhanced Modern Box (Bento/Pricing) */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--brand-blue);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px var(--brand-blue-glow);
+    transform: translateY(-8px) scale(1.01);
+}
+
+/* High-Contrast Gradient Text */
+.text-gradient {
+    background: linear-gradient(135deg, #fff 30%, var(--brand-blue) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+}
+
+/* Wide Nav Compact Styling */
+.nav-link {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--slate-muted);
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+}
+
+.nav-link:hover {
+    color: var(--brand-blue);
+}
+
+/* Custom Scrollbar for the Flex */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--midnight); }
+::-webkit-scrollbar-thumb { 
+    background: linear-gradient(to bottom, var(--brand-blue), #1d4ed8); 
+    border-radius: 20px;
+}
+
+/* Dynamic Button Animation */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+    background: var(--brand-blue);
+    color: white;
+    transition: all 0.4s ease;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: all 0.6s ease;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+/* Tiger Scanline Effect Enhancement */
+@keyframes scan {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 0.15; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.scanline {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--brand-blue);
+    box-shadow: 0 0 15px var(--brand-blue);
+    animation: scan 10s linear infinite;
+    z-index: 5;
+    pointer-events: none;
+}
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="fixed top-0 w-full z-[100] border-b border-white/5 bg-black/40 backdrop-blur-xl">
+        <div class="max-w-[1800px] mx-auto px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-blue-500 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-gray p-0 rounded-sm opacity-100">
+                        <img src="agm-logo.png" width="60" height="60"/>
+                    </div>
+                </div>
+                <span class="font-title text-xs tracking-[0.3em] font-bold">AGM <span class="text-blue-500">FİTNESS MERKEZİ</span></span>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-16">
+                <a href="#hero" class="text-[12px] font-bold uppercase tracking-[0.2em] hover:text-red-400 transition-colors">ARAMIZA KATILIN</a>
+                <a href="#about" class="text-[10px] font-bold uppercase tracking-[0.2em] hover:text-blue-400 transition-colors">BLOG</a>
+                <a href="#plans" class="text-[10px] font-bold uppercase tracking-[0.2em] hover:text-blue-400 transition-colors">SALON TURU</a>
+                <a href="#about" class="text-[10px] font-bold uppercase tracking-[0.2em] hover:text-blue-400 transition-colors">BİZ KİMİZ?</a>
+                <a href="#contact" class="text-[10px] font-bold uppercase tracking-[0.2em] hover:text-blue-400 transition-colors">İLETİŞİM</a>
+            </div>
+
+            <div class="flex items-center gap-6">
+    <!-- Çalışma Saatleri -->
+    <div class="hidden sm:flex flex-col text-[10px] font-bold tracking-widest text-gray-500 uppercase leading-tight">
+        <span>Hafta İçi: 09:00 – 22:00</span>
+        <span>Cumartesi: 10:00 – 18:00</span>
+        <span>Pazar: Kapalı</span>
+    </div>
+
+    <!-- <span class="text-[14px] font-bold text-gray-500 hidden sm:block">(0232) 616 70 71</span> -->
+
+    <button class="bg-blue-600 hover:bg-white hover:text-black text-white px-6 py-2 rounded-full text-[10px] font-black transition-all duration-500 border border-blue-600">
+        HEMEN KAYIT OL
+    </button>
+</div>
+
+        </div>
+    </nav>
+
+    <section id="hero" class="relative min-h-screen flex items-center pt-20 px-8 overflow-hidden">
+        <div class="scanline"></div>
+        
+        <h1 class="absolute -bottom-10 -left-20 text-[20vw] font-title font-black text-white/[0.02] pointer-events-none select-none">TIGER</h1>
+
+        <div class="max-w-[1600px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-8 z-10">
+                <div class="inline-flex items-center gap-3 px-4 py-2 border border-blue-500/30 rounded-full bg-blue-500/5">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                    </span>
+                    <span class="text-[10px] font-bold tracking-widest text-blue-400 uppercase">Yeni Nesil Fitness Deneyimi</span>
+                </div>
+
+                <h2 class="text-6xl md:text-9xl font-title font-black leading-none tracking-tighter">
+                    EVRİMİN <br> 
+                    <span class="text-gradient">MERKEZİ.</span>
+                </h2>
+
+                <p class="text-gray-400 text-lg max-w-xl font-light leading-relaxed">
+                    Sıradanlığı geride bırak. Aliağa'nın en modern tesisinde, beyaz kaplanın gücüyle potansiyelini keşfet. Biz sadece bir spor salonu değil, bir değişim kampüsüyüz.
+                </p>
+
+                <div class="flex flex-wrap gap-6 pt-6">
+                    <button class="px-12 py-5 bg-white text-black font-black hover:bg-blue-500 hover:text-white transition-all duration-500 group">
+                        BAŞLA 
+                        <i data-lucide="arrow-right" class="inline-block ml-2 w-5 h-5 group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                    <div class="flex -space-x-4 items-center">
+                        <img src="https://i.pravatar.cc/100?u=1" class="w-12 h-12 rounded-full border-2 border-slate-900 shadow-xl" alt="user">
+                        <img src="https://i.pravatar.cc/100?u=2" class="w-12 h-12 rounded-full border-2 border-slate-900 shadow-xl" alt="user">
+                        <img src="https://i.pravatar.cc/100?u=3" class="w-12 h-12 rounded-full border-2 border-slate-900 shadow-xl" alt="user">
+                        <div class="pl-8">
+                            <p class="text-sm font-bold">500+ AKTİF ÜYE</p>
+                            <p class="text-xs text-blue-400">★★★★★ 4.9 Puan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 relative">
+                <div class="relative w-full aspect-square glass-card rounded-2xl overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-900/40 to-transparent"></div>
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80" alt="Gym" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:scale-110">
+                    
+                    <div class="absolute bottom-6 left-6 right-6 p-6 glass-card backdrop-blur-2xl rounded-xl">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-[10px] text-blue-400 font-bold tracking-widest uppercase">Günün Programı</p>
+                                <p class="text-xl font-bold italic">H.I.I.T & STRENGTH</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-black text-blue-500 underline">18:30</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 border-y border-white/5 bg-white/5">
+        <div class="max-w-[1800px] mx-auto px-8 grid grid-cols-2 lg:grid-cols-4 gap-12">
+            <div class="text-center">
+                <h4 class="text-5xl font-black mb-2 tracking-tighter">1500m²</h4>
+                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Antrenman Alanı</p>
+            </div>
+            <div class="text-center">
+                <h4 class="text-5xl font-black mb-2 tracking-tighter text-blue-500">50+</h4>
+                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Profesyonel Ekipman</p>
+            </div>
+            <div class="text-center">
+                <h4 class="text-5xl font-black mb-2 tracking-tighter text-white">7</h4>
+                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Sertifikalı Eğitmen</p>
+            </div>
+            <div class="text-center">
+                <h4 class="text-5xl font-black mb-2 tracking-tighter text-blue-500">10+ Yıl</h4>
+                <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Tecrübe</p>
+            </div>
+        </div>
+    </section>
+
+<section id="about" class="py-32 px-8 max-w-[1800px] mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+        <div class="max-w-2xl">
+            <h3 class="text-blue-500 font-bold text-sm tracking-[0.4em] mb-4 uppercase underline decoration-2 underline-offset-8">Disiplin & Tutku</h3>
+            <h2 class="text-5xl font-title font-bold">KAPLANIN PENÇESİ <br> KADAR KESKİN SONUÇLAR</h2>
+        </div>
+        <p class="text-gray-500 max-w-sm text-sm leading-loose">
+            Modern mimari ve fonksiyonel tasarımın birleştiği noktada, Aliağa Gençlik Merkezi spor anlayışınızı kökten değiştiriyor.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[300px]">
+        
+        <div class="md:col-span-2 md:row-span-2 rounded-3xl p-12 flex flex-col justify-end relative overflow-hidden group border border-white/10">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Gym Facility" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+            
+            <div class="relative z-10">
+                <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-8 rotate-3 group-hover:rotate-12 transition-transform shadow-xl">
+                    <i data-lucide="zap" class="text-white w-8 h-8"></i>
+                </div>
+                <h3 class="text-4xl font-black mb-4 tracking-tighter text-white">FONKSİYONEL <br> SPOR TESİSİ</h3>
+                <p class="text-gray-300">Sınırları zorlayan, ter ve başarının buluştuğu yüksek yoğunluklu antrenman bölgesi.</p>
+            </div>
+        </div>
+
+        <div class="md:col-span-2 rounded-3xl p-8 flex items-center gap-8 group relative overflow-hidden border border-white/10">
+            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Locker Room" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/60 group-hover:bg-black/50 transition-colors"></div>
+
+            <div class="relative z-10 flex items-center gap-8">
+                <div class="w-24 h-24 shrink-0 rounded-full border border-white/30 flex items-center justify-center group-hover:border-blue-500 transition-all bg-black/20 backdrop-blur-sm">
+                    <i data-lucide="droplet" class="w-10 h-10 text-blue-500"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-black mb-2 text-white">YENİLENMİŞ KİŞİSEL ALANLAR</h3>
+                    <p class="text-gray-300 text-sm italic underline decoration-blue-500/40">Zihin ve beden dinlenmesi için özel alanlar.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-3xl p-8 group relative overflow-hidden border border-white/10 bg-zinc-900">
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop" 
+         alt="App usage" 
+         class="absolute inset-0 w-full h-h-full object-cover opacity-20 group-hover:opacity-50 transition-all duration-500 group-hover:scale-110">
+    
+    <div class="absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/10 transition-colors duration-500"></div>
+    
+    <div class="relative z-10">
+        <i data-lucide="smartphone" class="w-8 h-8 text-blue-500 mb-6 group-hover:text-white group-hover:scale-110 transition-all"></i>
+        <h3 class="text-xl font-black mb-2 tracking-tighter text-white">APP ENTEGRE</h3>
+        <p class="text-gray-400 group-hover:text-white transition-colors text-xs">Gelişiminizi mobil uygulama ile 7/24 takip edin.</p>
+    </div>
+</div>
+
+<div class="rounded-3xl p-8 group relative overflow-hidden border border-blue-500/30 bg-zinc-900">
+    <img src="https://images.unsplash.com/photo-1574680077505-fb096174e17b?q=80&w=2070&auto=format&fit=crop" 
+         alt="Hygiene" 
+         class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-50 transition-all duration-500 group-hover:scale-110">
+    
+    <div class="absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/10 transition-colors duration-500"></div>
+
+    <div class="relative z-10">
+        <i data-lucide="shield-check" class="w-8 h-8 text-blue-500 mb-6 group-hover:text-white group-hover:scale-110 transition-all"></i>
+        <h3 class="text-xl font-black mb-2 tracking-tighter text-white">VİP HİJYEN</h3>
+        <p class="text-gray-400 group-hover:text-white transition-colors text-xs">Nano-teknolojik temizlik standartları ile güvenle çalışın.</p>
+    </div>
+</div>
+    </div>
+</section>
+
+
+<section id="trainers" class="py-32 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[120px] -z-10"></div>
+        
+        <div class="max-w-[1200px] mx-auto px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-title font-black mb-4 uppercase">ANTRENÖRLERİMİZ</h2>
+                <div class="w-20 h-1 bg-blue-500 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card group overflow-hidden rounded-sm border-white/5">
+                    <div class="aspect-[3/4] overflow-hidden relative">
+                        <img src="cenk.jpg" alt="Antrenör" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-midnight to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-8">
+    <p class="text-[10px] font-bold tracking-[0.2em] text-blue-500 mb-2 uppercase">Head Coach</p>
+    <h3 class="text-2xl font-black mb-4 tracking-tighter uppercase">Can Demir</h3>
+    <p class="text-sm text-gray-400 mb-4 line-clamp-2 italic">10+ yıl deneyim, Bodybuilding ve Hipertrofi uzmanı.</p>
+
+    <!-- Eğitim Section -->
+    <div class="mb-2">
+        <p class="text-[10px] font-bold tracking-[0.2em] text-blue-500 uppercase">Eğitim</p>
+        <ul class="text-sm text-gray-400 list-disc list-inside">
+            <li>Beden Eğitimi ve Spor Yüksekokulu Mezunu</li>
+            <li>Fitness Antrenörlüğü Sertifikası</li>
+        </ul>
+    </div>
+
+    <!-- Sertifikalar Section -->
+    <div class="mb-6">
+        <p class="text-[10px] font-bold tracking-[0.2em] text-blue-500 uppercase">Sertifikalar</p>
+        <ul class="text-sm text-gray-400 list-disc list-inside">
+            <li>IFBB Onaylı Bodybuilding Sertifikası</li>
+            <li>Hipertrofi Uzmanlığı Sertifikası</li>
+        </ul>
+    </div>
+
+    <div class="flex gap-4">
+        <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+        <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+    </div>
+</div>
+
+                </div>
+
+                <div class="glass-card group overflow-hidden rounded-sm border-white/5">
+                    <div class="aspect-[3/4] overflow-hidden relative">
+                        <img src="muhammet.jpg" alt="Antrenör" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-midnight to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-[10px] font-bold tracking-[0.2em] text-blue-500 mb-2 uppercase">Pilates & Yoga</p>
+                        <h3 class="text-2xl font-black mb-4 tracking-tighter uppercase">Selin Yılmaz</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2 italic">Esneklik ve mobilite üzerine uzmanlaşmış sertifikalı eğitmen.</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                            <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card group overflow-hidden rounded-sm border-white/5">
+                    <div class="aspect-[3/4] overflow-hidden relative">
+                        <img src="tuna.jpg" alt="Antrenör" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-midnight to-transparent opacity-60"></div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-[10px] font-bold tracking-[0.2em] text-blue-500 mb-2 uppercase">Boxing Coach</p>
+                        <h3 class="text-2xl font-black mb-4 tracking-tighter uppercase">Mert Kaya</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2 italic">Eski profesyonel boksör, yüksek yoğunluklu kardiyo uzmanı.</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                            <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="youtube" class="w-6 h-6"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="plans" class="py-32 bg-white/5 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] -z-10"></div>
+    
+    <div class="max-w-[1200px] mx-auto px-8">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl font-title font-black mb-4">ÜYELİK PAKETLERİ</h2>
+            <div class="w-20 h-1 bg-blue-500 mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- 1 Aylık -->
+            <div class="glass-card p-10 rounded-sm border-white/5 relative">
+                <p class="text-xs font-bold tracking-[0.2em] text-gray-500 mb-6 uppercase">1 Aylık</p>
+                <h3 class="text-5xl font-black mb-2 tracking-tighter text-gradient">1.800₺</h3>
+                <p class="text-sm font-normal text-gray-500 italic mb-10">Aylık 1.800₺</p>
+                <ul class="space-y-4 mb-12">
+                    <li class="flex items-center gap-3 text-sm text-gray-400">
+                        <i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Fitness Alanı Kullanımı
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400">
+                        <i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Soyunma Odası & Duş
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-gray-500">
+                        <i data-lucide="x" class="w-4 h-4 text-red-900"></i> Özel Grup Dersleri
+                    </li>
+                </ul>
+                <button class="w-full py-4 border border-white/10 hover:border-blue-500 font-bold transition-all uppercase text-[10px] tracking-widest">Seç</button>
+            </div>
+
+            <!-- 3 Aylık -->
+            <div class="glass-card p-10 rounded-sm border-white/5 relative">
+                <p class="text-xs font-bold tracking-[0.2em] text-gray-500 mb-6 uppercase">3 Aylık</p>
+                <h3 class="text-5xl font-black mb-2 tracking-tighter text-gradient">5.000₺</h3>
+                <p class="text-sm font-normal text-gray-500 italic mb-10">Aylık ~1.667₺</p>
+                <ul class="space-y-4 mb-12">
+                    <li class="flex items-center gap-3 text-sm text-gray-400">
+                        <i data-lucide="check" class="w-4 h-4 text-blue-500"></i> 7/24 Limitsiz Erişim
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400">
+                        <i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Özel Beslenme Planı
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400">
+                        <i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Haftalık Reformer Pilates
+                    </li>
+                </ul>
+                <button class="w-full py-4 border border-white/10 hover:border-blue-500 font-bold transition-all uppercase text-[10px] tracking-widest">İNCELE</button>
+            </div>
+
+            <!-- 1 Yıllık -->
+            <div class="glass-card p-10 rounded-sm border-blue-500 scale-105 shadow-[0_0_50px_rgba(14,165,233,0.15)] bg-blue-500/5 relative">
+                <div class="absolute top-0 right-0 bg-blue-500 text-white px-4 py-1 text-[8px] font-black uppercase tracking-tighter">1 Yıllık</div>
+                <p class="text-xs font-bold tracking-[0.2em] text-blue-400 mb-6 uppercase">1 Yıllık</p>
+                <h3 class="text-5xl font-black mb-2 tracking-tighter">18.000₺</h3>
+                <p class="text-sm font-normal text-gray-500 italic mb-10">Aylık ~1.500₺</p>
+                <ul class="space-y-4 mb-12">
+                    <li class="flex items-center gap-3 text-sm">
+                        <i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Tüm Fitness Alanları
+                    </li>
+                    <li class="flex items-center gap-3 text-sm">
+                        <i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Sınırsız Grup Dersleri
+                    </li>
+                    <li class="flex items-center gap-3 text-sm">
+                        <i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Mobil Uygulama Desteği
+                    </li>
+                    <li class="flex items-center gap-3 text-sm">
+                        <i data-lucide="check" class="w-4 h-4 text-blue-500"></i> 1 Seans PT Deneyimi
+                    </li>
+                </ul>
+                <button class="w-full py-4 bg-blue-600 hover:bg-white hover:text-black font-black transition-all uppercase text-[10px] tracking-widest">HEMEN KATIL</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <footer id="contact" class="py-20 border-t border-white/10 px-8">
+        <div class="max-w-[1800px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="md:col-span-2">
+                <h2 class="font-title text-2xl font-black mb-6">ALİAĞA AGM.</h2>
+                <p class="text-gray-500 max-w-sm mb-8 italic">Vahşi bir azim, bilimsel bir yaklaşım ve modern bir topluluk. Burası sadece spor salonu değil, senin yeni kalen.</p>
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer"><i data-lucide="instagram" class="w-5 h-5"></i></div>
+                    <div class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer"><i data-lucide="twitter" class="w-5 h-5"></i></div>
+                    <div class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer"><i data-lucide="youtube" class="w-5 h-5"></i></div>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-sm tracking-widest uppercase">Navigasyon</h4>
+                <ul class="space-y-4 text-sm text-gray-500 font-bold">
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Programlar</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Eğitmenler</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Mağaza</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition-colors">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-sm tracking-widest uppercase">Konum</h4>
+                <p class="text-sm text-gray-500 leading-relaxed mb-4 font-bold">
+                    Kültür Mahallesi, İstiklal Cd. No:42<br>Aliağa / İZMİR
+                </p>
+                <p class="text-blue-400 text-sm font-black">Yol Tarifi Al →</p>
+            </div>
+        </div>
+        <div class="max-w-[1800px] mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:row-reverse md:flex-row justify-between items-center gap-4">
+            <p class="text-[10px] text-gray-600 uppercase tracking-widest">© 2026 ALİAĞA GENÇLİK MERKEZİ. TÜM HAKLARI SAKLIDIR.</p>
+            <p class="text-[10px] text-gray-600">DESIGNED FOR TOTAL PERFORMANCE</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Simple reveal animation on scroll
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.glass-card');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if(rect.top < window.innerHeight - 100) {
+                    el.style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
